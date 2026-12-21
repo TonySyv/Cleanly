@@ -1,25 +1,33 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [main, develop]
   push:
-    branches: [develop]
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
 
 jobs:
-  web:
-    name: web
+  secrets-scan:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          fetch-depth: 0
 
-      - run: npm install
-      - run: npm run build
-        continue-on-error: true
+      - name: gitleaks
+        run: |
+          set -euo pipefail
+          version=v8.21.3
+          checksum=38e048cf3db314e81da47c0beabe5ee28989243a953a06778143184f7a12a50d
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/${version}/gitleaks_8.21.3_linux_x64.tar.gz" -o gitleaks.tgz
+          echo "${checksum}  gitleaks.tgz" | sha256sum -c -
+          tar xzf gitleaks.tgz
+          ./gitleaks detect --source . --no-banner --redact --log-opts="-n 50"
