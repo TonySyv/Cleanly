@@ -8,7 +8,7 @@ alwaysApply: true
 
 After making significant changes to the Android app (e.g. multiple files, architecture/DI/navigation changes, or when asked to verify), run a Gradle build from the **project root** to catch compile and configuration errors.
 
-**From project root** `w:\AndroidStudioProjects\Cleanly`:
+**From project root:**
 
 - **Verify build (recommended after big changes):**
   ```powershell
