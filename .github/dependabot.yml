@@ -17,7 +17,7 @@ updates:
   target-branch: develop
   ignore:
   - dependency-name: '*'
-    update-types: &id001
+    update-types:
     - version-update:semver-major
 - package-ecosystem: npm
   directory: /backend
@@ -36,7 +36,8 @@ updates:
   target-branch: develop
   ignore:
   - dependency-name: '*'
-    update-types: *id001
+    update-types:
+    - version-update:semver-major
 - package-ecosystem: npm
   directory: /backend-mock
   schedule:
@@ -54,7 +55,8 @@ updates:
   target-branch: develop
   ignore:
   - dependency-name: '*'
-    update-types: *id001
+    update-types:
+    - version-update:semver-major
 - package-ecosystem: npm
   directory: /web
   schedule:
@@ -72,4 +74,5 @@ updates:
   target-branch: develop
   ignore:
   - dependency-name: '*'
-    update-types: *id001
+    update-types:
+    - version-update:semver-major
