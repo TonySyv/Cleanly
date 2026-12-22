@@ -15,6 +15,10 @@ updates:
   commit-message:
     prefix: deps
   target-branch: develop
+  ignore:
+  - dependency-name: '*'
+    update-types: &id001
+    - version-update:semver-major
 - package-ecosystem: npm
   directory: /backend
   schedule:
@@ -30,6 +34,9 @@ updates:
   commit-message:
     prefix: deps
   target-branch: develop
+  ignore:
+  - dependency-name: '*'
+    update-types: *id001
 - package-ecosystem: npm
   directory: /backend-mock
   schedule:
@@ -45,6 +52,9 @@ updates:
   commit-message:
     prefix: deps
   target-branch: develop
+  ignore:
+  - dependency-name: '*'
+    update-types: *id001
 - package-ecosystem: npm
   directory: /web
   schedule:
@@ -60,3 +70,6 @@ updates:
   commit-message:
     prefix: deps
   target-branch: develop
+  ignore:
+  - dependency-name: '*'
+    update-types: *id001
